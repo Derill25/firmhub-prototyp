@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FirmHub — Nájdi overenú firmu. Termín do 24 hodín.</title>
+<meta name="description" content="Overení remeselníci a služby s recenziami z reálnych zákaziek. Rezervuj si termín online — zadarmo a bez telefonovania.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16243a; --ink2:#3e5170; --muted:#64748f; --line:#e2e8f2;
+  --bg:#f7f9fc; --card:#ffffff; --accent:#1d5cc4; --accent2:#15479c;
+  --accent-soft:#e8effc; --cta:#ee7711; --cta2:#d2680c; --cta-soft:#fdeede;
+  --gold:#e8a020; --gold-soft:#fdf3df;
+  --danger:#c0392b; --radius:14px; --shadow:0 1px 3px rgba(22,36,58,.06),0 8px 28px rgba(22,36,58,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.nav-links{display:flex;gap:22px;font-size:14.5px;font-weight:600;color:var(--ink2);margin-left:auto}
+.nav-links a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:10px;font-weight:700;font-size:15px;padding:12px 22px;transition:.15s}
+.btn-primary{background:var(--cta);color:#fff;box-shadow:0 2px 8px rgba(238,119,17,.28)}
+.btn-primary:hover{background:var(--cta2)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:8px 14px;font-size:13.5px}
+
+/* HERO */
+.hero{padding:72px 0 56px;background:linear-gradient(180deg,#e9f1fd 0%,var(--bg) 100%)}
+.hero h1{font-size:clamp(30px,4.6vw,52px);font-weight:800;letter-spacing:-1.5px;line-height:1.12;max-width:720px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.sub{margin:18px 0 30px;font-size:17px;color:var(--ink2);max-width:560px}
+.search{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px;display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:8px;max-width:860px}
+.search select,.search input{border:none;background:#f2f6f8;border-radius:10px;padding:13px 14px;font-family:inherit;font-size:14.5px;color:var(--ink);width:100%}
+.search select:focus,.search input:focus{outline:2px solid var(--accent-soft)}
+.trust{display:flex;gap:26px;margin-top:26px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.trust b{color:var(--ink)}
+
+/* SECTIONS */
+section.block{padding:54px 0}
+.block h2{font-size:26px;font-weight:800;letter-spacing:-.6px;margin-bottom:6px}
+.block p.lead{color:var(--muted);margin-bottom:28px;font-size:15px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;transition:.15s;cursor:pointer}
+.cat:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+.cat .ico{font-size:24px}
+.cat .nm{font-weight:700;font-size:14.5px;margin-top:8px}
+.cat .ct{font-size:12.5px;color:var(--muted)}
+
+/* FIRM CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.15s;cursor:pointer;display:flex;flex-direction:column}
+.fcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cfe0da}
+.fcard .cover{height:120px;display:flex;align-items:flex-end;padding:12px}
+.fcard .body{padding:16px;flex:1;display:flex;flex-direction:column;gap:7px}
+.fcard h3{font-size:16.5px;font-weight:800;letter-spacing:-.3px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px}
+.badge-ver{background:var(--accent-soft);color:var(--accent2)}
+.badge-cat{background:#eef2f5;color:var(--ink2)}
+.badge-slot{background:var(--gold-soft);color:#8a6418}
+.stars{color:var(--gold);font-size:13.5px;letter-spacing:1px}
+.fmeta{font-size:13px;color:var(--muted)}
+.fcard .foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:12px 16px;font-size:13px}
+.price{font-weight:700;color:var(--ink2)}
+
+/* CATALOG */
+.cat-head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filters select{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:13.5px;color:var(--ink)}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 15px;font-size:13px;font-weight:600;color:var(--ink2)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* PROFILE */
+.prof-hero{border-radius:18px;padding:26px;color:#fff;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;min-height:190px}
+.prof-hero h1{font-size:30px;font-weight:800;letter-spacing:-.7px}
+.prof-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:22px;margin-top:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.panel h3{font-size:16px;font-weight:800;margin-bottom:12px}
+.svc{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.svc:last-child{border:none}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gallery div{height:90px;border-radius:9px}
+.review{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.review:last-child{border:none}
+.review .who{font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;color:var(--ink2)}
+.slotgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.slot{border:1.5px solid var(--line);border-radius:9px;padding:9px 6px;text-align:center;font-size:12.5px;font-weight:600;background:var(--card);transition:.12s}
+.slot:hover,.slot.sel{border-color:var(--cta);background:var(--cta-soft);color:var(--cta2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step .num{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:12px}
+.step b{display:block;font-size:15.5px;margin-bottom:5px}
+.step p{font-size:13.5px;color:var(--muted)}
+.guarantee{display:flex;gap:10px;align-items:center;justify-content:center;font-size:13.5px;color:var(--muted);margin-top:18px;flex-wrap:wrap}
+.sticky-side{position:sticky;top:84px}
+
+/* PRICING */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:8px}
+.tier{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.tier.hot{border-color:var(--accent);box-shadow:var(--shadow);position:relative}
+.tier.hot::before{content:"Najobľúbenejší";position:absolute;top:-12px;left:22px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;padding:3px 12px;border-radius:99px}
+.tier .pr{font-size:34px;font-weight:800;letter-spacing:-1px}
+.tier .pr span{font-size:14px;color:var(--muted);font-weight:600}
+.tier ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--ink2)}
+.tier ul li::before{content:"✓";color:var(--accent);font-weight:800;margin-right:9px}
+
+/* ADMIN */
+.admin-layout{display:grid;grid-template-columns:220px 1fr;gap:22px;margin-top:24px}
+.admin-nav{display:flex;flex-direction:column;gap:4px}
+.admin-nav button{text-align:left;border:none;background:transparent;padding:11px 14px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink2)}
+.admin-nav button.on{background:var(--ink);color:#fff}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stat .v{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.stat .l{font-size:12.5px;color:var(--muted);font-weight:600}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font-family:inherit;font-size:14px;background:#fff}
+.field textarea{min-height:90px;resize:vertical}
+.bk{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#fff;flex-wrap:wrap}
+.bk .st{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px}
+.st-new{background:var(--gold-soft);color:#8a6418}
+.st-ok{background:var(--accent-soft);color:var(--accent2)}
+.msgs{display:flex;flex-direction:column;gap:9px;max-height:340px;overflow:auto;padding:4px}
+.msg{max-width:75%;padding:10px 14px;border-radius:13px;font-size:14px}
+.msg.in{background:#eef2f5;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.out{background:var(--accent);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg .t{font-size:10.5px;opacity:.65;margin-top:3px}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(13,28,38,.55);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:480px;width:100%;padding:28px;max-height:90vh;overflow:auto}
+.modal h3{font-size:19px;font-weight:800;margin-bottom:4px}
+.modal .sub{font-size:13.5px;color:var(--muted);margin-bottom:18px}
+
+/* MISC */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:12px;font-size:14px;font-weight:600;z-index:200;transition:.25s;opacity:0}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.crumb{font-size:13px;color:var(--muted);margin:20px 0 14px}
+.crumb a{color:var(--accent);font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0;font-size:13.5px;color:var(--muted)}
+.foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.demo-note{background:var(--gold-soft);border:1px solid #ecd9a8;color:#7a5a16;border-radius:12px;padding:12px 16px;font-size:13.5px;margin:18px 0}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.cta-band{background:var(--ink);color:#fff;border-radius:20px;padding:44px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.cta-band h2{font-size:25px;letter-spacing:-.5px}
+.cta-band p{color:#9fb3bf;font-size:14.5px;margin-top:6px}
+
+@media(max-width:860px){
+  .search{grid-template-columns:1fr}
+  .prof-grid{grid-template-columns:1fr}
+  .admin-layout{grid-template-columns:1fr}
+  .admin-nav{flex-direction:row;overflow:auto}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#/"><span class="dot"></span>FirmHub<span style="color:var(--muted);font-weight:500;font-size:13px">.sk</span></a>
+    <nav class="nav-links">
+      <a href="#/katalog">Katalóg firiem</a>
+      <a href="#/cennik">Pre firmy</a>
+      <a href="#/admin">Firemná administrácia</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#/cennik" style="margin-left:auto" id="cta-top">Pridať firmu</a>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div><b style="color:var(--ink)">FirmHub.sk</b> — overené firmy, dohodnuté termíny.<br>Prototyp © 2026</div>
+    <div>Katalóg · Cenník · Pre firmy · Kontakt · GDPR</div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="modal-bg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== DÁTA (mock) ===================== */
+const CATS = [
+  {id:'maliar', nm:'Maliari a natierači', ico:'🖌️'},
+  {id:'murar', nm:'Murári a stavby', ico:'🧱'},
+  {id:'elektrikar', nm:'Elektrikári', ico:'⚡'},
+  {id:'vodar', nm:'Vodári a kúrenári', ico:'🔧'},
+  {id:'podlahar', nm:'Podlahári', ico:'🪵'},
+  {id:'strechar', nm:'Strechári', ico:'🏠'},
+  {id:'upratovanie', nm:'Upratovanie', ico:'🧹'},
+  {id:'stahovanie', nm:'Sťahovanie', ico:'📦'},
+];
+const REGIONS = ['Bratislavský','Trnavský','Trenčiansky','Nitriansky','Žilinský','Banskobystrický','Prešovský','Košický'];
+const GRADS = [
+  'linear-gradient(135deg,#16243a,#1d5cc4)','linear-gradient(135deg,#1d3a4e,#3b7ea1)',
+  'linear-gradient(135deg,#5c4a1f,#e8a020)','linear-gradient(135deg,#2e2a52,#5d6bc0)',
+  'linear-gradient(135deg,#46312a,#a1703b)','linear-gradient(135deg,#1f3a47,#3b9aa1)'
+];
+function slots(days){ // najbližšie voľné termíny
+  const out=[]; const d=new Date();
+  for(const off of days){ const x=new Date(d); x.setDate(d.getDate()+off);
+    out.push(x.toLocaleDateString('sk-SK',{weekday:'short',day:'numeric',month:'numeric'})); }
+  return out;
+}
+let FIRMS = [
+  {id:'novak', nm:'Maľovanie Novák s.r.o.', cat:'maliar', region:'Trnavský', city:'Trnava', rating:4.9, rc:127, ver:true,
+   desc:'Rodinná firma s 18-ročnou praxou. Maľovanie bytov, domov a kancelárií, stierky, sadrokartón. Pracujeme čisto, rýchlo a so zárukou.',
+   svcs:[['Maľovanie izby (do 20 m²)','od 120 €'],['Maľovanie bytu 3+1','od 450 €'],['Benátska stierka','od 25 €/m²'],['Sadrokartónové podhľady','od 18 €/m²']],
+   price:'€€', g:0, slots:slots([2,3,5]),
+   reviews:[{who:'Peter K., Trnava',when:'pred 2 týždňami',txt:'Vymaľovali nám celý byt za dva dni. Čistá robota, nábytok poctivo zakryli. Odporúčam.',r:5},
+            {who:'Jana M., Sereď',when:'pred mesiacom',txt:'Profesionálny prístup, cena podľa dohody, žiadne navyšovanie.',r:5},
+            {who:'Milan D., Hlohovec',when:'pred 2 mesiacmi',txt:'Drobné meškanie na začiatku, ale výsledok perfektný.',r:4}]},
+  {id:'elektro-svec', nm:'ELEKTRO Švec', cat:'elektrikar', region:'Trnavský', city:'Piešťany', rating:4.8, rc:89, ver:true,
+   desc:'Kompletné elektroinštalácie, revízie, bleskozvody. Oprávnenie §22. Nonstop havarijná služba v okrese Piešťany.',
+   svcs:[['Revízia elektroinštalácie RD','od 150 €'],['Nová zásuvka / vypínač','od 35 €'],['Elektroinštalácia novostavby','od 3 200 €'],['Havarijný výjazd','od 60 €']],
+   price:'€€', g:1, slots:slots([1,2,4]),
+   reviews:[{who:'Roman B., Piešťany',when:'pred týždňom',txt:'Prišiel do hodiny od zavolania, porucha vyriešená. Top.',r:5},
+            {who:'Lucia T., Vrbové',when:'pred 3 týždňami',txt:'Revízia rýchlo a s protokolom. Komunikácia výborná.',r:5}]},
+  {id:'stav-mont', nm:'STAV-MONT Bratislava', cat:'murar', region:'Bratislavský', city:'Bratislava', rating:4.7, rc:203, ver:true,
+   desc:'Murárske práce, rekonštrukcie bytových jadier, obklady a dlažby. Tím 8 remeselníkov, realizácie na kľúč.',
+   svcs:[['Rekonštrukcia bytového jadra','od 4 900 €'],['Obklady a dlažby','od 28 €/m²'],['Búracie práce','od 15 €/hod'],['Rekonštrukcia bytu na kľúč','od 19 000 €']],
+   price:'€€€', g:2, slots:slots([7,9,14]),
+   reviews:[{who:'Andrej P., Bratislava',when:'pred mesiacom',txt:'Jadro hotové za 12 dní vrátane obkladov. Skvelá koordinácia remesiel.',r:5},
+            {who:'Marta H., Pezinok',when:'pred 2 mesiacmi',txt:'Kvalitne, ale termín sa posunul o týždeň.',r:4}]},
+  {id:'aqua-tepl', nm:'AquaTeplo – vodári a kúrenári', cat:'vodar', region:'Bratislavský', city:'Bratislava', rating:4.9, rc:156, ver:true,
+   desc:'Voda, kúrenie, plyn. Výmeny kotlov, tepelné čerpadlá, havárie. Certifikovaní technici Vaillant a Protherm.',
+   svcs:[['Výmena kotla','od 1 850 €'],['Havarijný výjazd (únik vody)','od 70 €'],['Tepelné čerpadlo na kľúč','od 8 900 €'],['Výmena batérie / WC','od 45 €']],
+   price:'€€', g:1, slots:slots([1,3,4]),
+   reviews:[{who:'Igor S., Bratislava',when:'pred 5 dňami',txt:'Únik vody opravený do 2 hodín od rezervácie cez FirmHub. Paráda.',r:5}]},
+  {id:'parkett', nm:'Parkett Profi', cat:'podlahar', region:'Žilinský', city:'Žilina', rating:4.6, rc:64, ver:true,
+   desc:'Pokládka parkiet, vinylu a laminátu. Brúsenie a renovácia starých parkiet strojmi Bona.',
+   svcs:[['Pokládka vinylu','od 9 €/m²'],['Pokládka parkiet','od 14 €/m²'],['Renovácia parkiet','od 19 €/m²']],
+   price:'€€', g:4, slots:slots([4,6,8]),
+   reviews:[{who:'Zuzana V., Martin',when:'pred mesiacom',txt:'Renovácia 60-ročných parkiet dopadla nad očakávania.',r:5}]},
+  {id:'strecha-plus', nm:'Strecha+ s.r.o.', cat:'strechar', region:'Prešovský', city:'Prešov', rating:4.8, rc:91, ver:true,
+   desc:'Šikmé aj ploché strechy, krovy, odkvapy, zateplenie. Záruka 10 rokov na prácu.',
+   svcs:[['Nová strecha RD (krytina + latovanie)','od 55 €/m²'],['Oprava po víchrici','od 250 €'],['Odkvapový systém','od 22 €/bm']],
+   price:'€€€', g:5, slots:slots([10,12,15]),
+   reviews:[{who:'Jozef L., Sabinov',when:'pred 3 týždňami',txt:'Strecha na kľúč za 9 dní. Poriadok na stavbe každý deň.',r:5}]},
+  {id:'cisto-doma', nm:'ČistoDoma', cat:'upratovanie', region:'Bratislavský', city:'Bratislava', rating:4.7, rc:312, ver:true,
+   desc:'Pravidelné aj jednorazové upratovanie domácností a kancelárií. Tepovanie, umývanie okien. Poistenie zodpovednosti.',
+   svcs:[['Upratovanie bytu (jednorazové)','od 12 €/hod'],['Tepovanie sedačky','od 39 €'],['Umývanie okien','od 2,5 €/m²']],
+   price:'€', g:3, slots:slots([1,2,3]),
+   reviews:[{who:'Katarína R., Bratislava',when:'pred 4 dňami',txt:'Chodia k nám každé dva týždne. Spoľahlivosť 10/10.',r:5}]},
+  {id:'stahuj-eu', nm:'Sťahujeme.eu', cat:'stahovanie', region:'Košický', city:'Košice', rating:4.5, rc:78, ver:false,
+   desc:'Sťahovanie bytov, firiem a klavírov po celom Slovensku. Vlastné dodávky, baliaci servis, vynáška.',
+   svcs:[['Sťahovanie 2-izb. bytu v meste','od 180 €'],['Sťahovanie klavíra','od 150 €'],['Baliaci servis','od 60 €']],
+   price:'€€', g:2, slots:slots([2,5,6]),
+   reviews:[{who:'Tomáš F., Košice',when:'pred 2 mesiacmi',txt:'Rýchli, opatrní, dohodnutá cena platila.',r:4}]},
+  {id:'mur-art', nm:'MURART – murárske práce', cat:'murar', region:'Banskobystrický', city:'Zvolen', rating:4.4, rc:37, ver:true,
+   desc:'Murárske a betonárske práce, ploty, omietky. Menšie zákazky aj víkendy.',
+   svcs:[['Murovaný plot','od 95 €/bm'],['Vonkajšie omietky','od 16 €/m²'],['Drobné murárske práce','od 18 €/hod']],
+   price:'€', g:0, slots:slots([3,4,7]),
+   reviews:[{who:'Pavol G., Zvolen',when:'pred mesiacom',txt:'Plot hotový načas, férová cena.',r:4}]},
+];
+let BOOKINGS = [
+  {firm:'novak', who:'Eva Horváthová', tel:'0907 111 222', when:slots([2])[0]+' · 9:00', note:'Maľovanie obývačky a chodby, cca 45 m².', st:'new'},
+  {firm:'novak', who:'Marek Tóth', tel:'0905 333 444', when:slots([5])[0]+' · 13:00', note:'Obhliadka – stierka v novostavbe.', st:'ok'},
+];
+let MSGS = [
+  {in:true, txt:'Dobrý deň, stihli by ste vymaľovať 2 izby do konca mesiaca?', t:'dnes 8:14'},
+  {in:false, txt:'Dobrý deň, áno, máme voľný termín budúci štvrtok a piatok. Pošlite prosím výmeru izieb.', t:'dnes 8:31'},
+  {in:true, txt:'Spolu cca 38 m², stropy klasické. Stačí biela.', t:'dnes 8:40'},
+];
+const ADMIN_FIRM = 'novak';
+let adminTab = 'prehlad';
+
+/* ===================== POMOCNÍCI ===================== */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stars = r => '★'.repeat(Math.round(r)) + '☆'.repeat(5-Math.round(r));
+const catName = id => (CATS.find(c=>c.id===id)||{}).nm || id;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600); }
+function openModal(html){ $('#modal').innerHTML=html; $('#modal-bg').classList.add('open'); }
+function closeModal(){ $('#modal-bg').classList.remove('open'); }
+$('#modal-bg').addEventListener('click', e=>{ if(e.target.id==='modal-bg') closeModal(); });
+
+function firmCard(f){
+  return `<div class="fcard" onclick="location.hash='#/firma/${f.id}'">
+    <div class="cover" style="background:${GRADS[f.g]}">
+      ${f.ver?'<span class="badge badge-ver">✓ Overená firma</span>':''}
+    </div>
+    <div class="body">
+      <h3>${esc(f.nm)}</h3>
+      <div><span class="badge badge-cat">${catName(f.cat)}</span> <span class="badge badge-slot">Voľný termín: ${f.slots[0]}</span></div>
+      <div><span class="stars">${stars(f.rating)}</span> <b style="font-size:13.5px">${f.rating}</b> <span class="fmeta">(${f.rc} recenzií)</span></div>
+      <div class="fmeta">📍 ${esc(f.city)} · ${esc(f.region)} kraj</div>
+    </div>
+    <div class="foot"><span class="price">${f.price}</span><span style="color:var(--accent);font-weight:700">Zobraziť profil →</span></div>
+  </div>`;
+}
+
+/* ===================== POHĽADY ===================== */
+function viewHome(){
+  app.innerHTML = `
+  <div class="hero"><div class="wrap">
+    <h1>Nájdi overenú firmu.<br><em>Termín máš do 24 hodín.</em></h1>
+    <p class="sub">Remeselníci a služby s overeným IČO a recenziami z reálnych zákaziek. Vyber si firmu, rezervuj termín online — zadarmo a bez telefonovania.</p>
+    <div class="search">
+      <select id="q-cat"><option value="">Akú službu hľadáš?</option>${CATS.map(c=>`<option value="${c.id}">${c.nm}</option>`).join('')}</select>
+      <select id="q-reg"><option value="">Celé Slovensko</option>${REGIONS.map(r=>`<option>${r}</option>`).join('')}</select>
+      <select id="q-when"><option value="">Kedykoľvek</option><option value="7">Voľní do 7 dní</option><option value="3">Voľní do 3 dní</option></select>
+      <button class="btn btn-primary" onclick="goSearch()">Nájsť firmu</button>
+    </div>
+    <div class="trust">
+      <span><b>✓</b> 100 % firiem overených cez IČO</span>
+      <span><b>★ 4,7/5</b> priemerné hodnotenie firiem</span>
+      <span><b>24 h</b> priemerný čas potvrdenia termínu</span>
+      <span><b>0 €</b> pre zákazníkov, navždy</span>
+    </div>
+  </div></div>
+
+  <section class="block" style="padding-bottom:20px"><div class="wrap">
+    <h2>Ako to funguje</h2>
+    <p class="lead">Tri kroky od problému k dohodnutému termínu.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><b>Vyber si firmu</b><p>Porovnaj overené firmy podľa recenzií, cien a voľných termínov vo svojom okolí.</p></div>
+      <div class="step"><div class="num">2</div><b>Rezervuj termín online</b><p>Vyber si deň a čas, ktorý ti vyhovuje. Žiadne telefonovanie, žiadne čakanie.</p></div>
+      <div class="step"><div class="num">3</div><b>Firma potvrdí do 24 hodín</b><p>Dostaneš potvrdenie a pripomienku. Po zákazke ohodnotíš kvalitu práce.</p></div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>Kategórie služieb</h2>
+    <p class="lead">Štartujeme so stavbou, rekonštrukciami a domácimi službami.</p>
+    <div class="cats">${CATS.map(c=>{
+      const n=FIRMS.filter(f=>f.cat===c.id).length;
+      return `<div class="cat" onclick="location.hash='#/katalog?cat=${c.id}'"><div class="ico">${c.ico}</div><div class="nm">${c.nm}</div><div class="ct">${n} ${n===1?'firma':n<5&&n>0?'firmy':'firiem'}</div></div>`;}).join('')}
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-top:10px"><div class="wrap">
+    <h2>Najlepšie hodnotené firmy</h2>
+    <p class="lead">Hodnotenie vzniká výlučne zo zákaziek dohodnutých cez FirmHub.</p>
+    <div class="cards">${[...FIRMS].sort((a,b)=>b.rating-a.rating).slice(0,6).map(firmCard).join('')}</div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="cta-band">
+      <div><h2>Podnikáš v službách? Získaj zákazky bez provízií.</h2><p>Overený profil, mini-web a rezervačný kalendár v jednom. Prvý mesiac Profi balíka zadarmo — zrušíš kedykoľvek.</p></div>
+      <a class="btn btn-primary" href="#/cennik">Pridať firmu zadarmo →</a>
+    </div>
+  </div></section>`;
+}
+
+function goSearch(){
+  const c=$('#q-cat').value, r=$('#q-reg').value, w=$('#q-when').value;
+  location.hash = '#/katalog?cat='+c+'&reg='+encodeURIComponent(r)+'&when='+w;
+}
+
+function viewCatalog(params){
+  const cat=params.get('cat')||'', reg=params.get('reg')||'', when=params.get('when')||'';
+  let list = FIRMS.filter(f => (!cat||f.cat===cat) && (!reg||f.region===reg));
+  if(when){ list = list.filter(f=>true); } // demo: všetky firmy majú termíny
+  app.innerHTML = `<div class="wrap">
+    <div class="crumb"><a href="#/">Domov</a> / Katalóg firiem</div>
+    <div class="cat-head">
+      <div><h2 style="font-size:26px;font-weight:800;letter-spacing:-.6px">${cat?catName(cat):'Všetky firmy'}</h2>
+      <p style="color:var(--muted);font-size:14px">${list.length} ${list.length===1?'výsledok':list.length<5&&list.length>0?'výsledky':'výsledkov'}${reg?' · '+esc(reg)+' kraj':''}</p></div>
+      <div class="filters">
+        <select onchange="location.hash='#/katalog?cat='+this.value+'&reg=${encodeURIComponent(reg)}'">
+          <option value="">Všetky kategórie</option>
+          ${CATS.map(c=>`<option value="${c.id}" ${c.id===cat?'selected':''}>${c.nm}</option>`).join('')}
+        </select>
+        <select onchange="location.hash='#/katalog?cat=${cat}&reg='+encodeURIComponent(this.value)">
+          <option value="">Celé Slovensko</option>
+          ${REGIONS.map(r=>`<option ${r===reg?'selected':''}>${r}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    ${list.length?`<div class="cards">${list.map(firmCard).join('')}</div>`:`<div class="empty">V tejto kombinácii zatiaľ nemáme overené firmy.<br><a href="#/katalog" style="color:var(--accent);font-weight:700">Zobraziť všetky firmy</a></div>`}
+  </div>`;
+}
+
+function viewFirm(id){
+  const f = FIRMS.find(x=>x.id===id);
+  if(!f){ app.innerHTML='<div class="wrap empty">Firma nenájdená.</div>'; return; }
+  app.innerHTML = `<div class="wrap">
+    <div class="crumb"><a href="#/">Domov</a> / <a href="#/katalog?cat=${f.cat}">${catName(f.cat)}</a> / ${esc(f.nm)}</div>
+    <div class="prof-hero" style="background:${GRADS[f.g]}">
+      <div>
+        ${f.ver?'<span class="badge badge-ver">✓ Overená firma · IČO skontrolované</span>':'<span class="badge badge-cat">Neoverený profil</span>'}
+        <h1 style="margin-top:10px">${esc(f.nm)}</h1>
+        <div style="opacity:.92;font-size:14.5px;margin-top:4px">📍 ${esc(f.city)} · ${esc(f.region)} kraj &nbsp;·&nbsp; <span class="stars">${stars(f.rating)}</span> ${f.rating} (${f.rc} recenzií)</div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-ghost btn-sm" style="border-color:rgba(255,255,255,.4);color:#fff" onclick="openChatDemo('${f.id}')">💬 Napísať správu</button>
+        <button class="btn btn-primary btn-sm" onclick="openBooking('${f.id}')">📅 Rezervovať termín</button>
+      </div>
+    </div>
+
+    <div class="prof-grid">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="panel"><h3>O firme</h3><p style="font-size:14.5px;color:var(--ink2)">${esc(f.desc)}</p>
+          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+            <span class="badge badge-cat">${catName(f.cat)}</span>
+            <span class="badge badge-cat">Cenová úroveň ${f.price}</span>
+            <span class="badge badge-cat">🌐 mini-web: ${f.id}.firmhub.sk</span>
+          </div>
+        </div>
+        <div class="panel"><h3>Cenník služieb</h3>${f.svcs.map(s=>`<div class="svc"><span>${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join('')}</div>
+        <div class="panel"><h3>Realizácie</h3><div class="gallery">${[0,1,2].map(i=>`<div style="background:${GRADS[(f.g+i)%GRADS.length]}"></div>`).join('')}</div></div>
+        <div class="panel"><h3>Recenzie (${f.rc})</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px">Recenzie môžu písať len zákazníci s dokončenou zákazkou cez FirmHub.</p>
+          ${f.reviews.map(r=>`<div class="review"><div class="who"><span>${esc(r.who)}</span><span style="font-weight:500">${esc(r.when)}</span></div><div class="stars" style="font-size:12px">${stars(r.r)}</div><div style="margin-top:4px;color:var(--ink2)">${esc(r.txt)}</div></div>`).join('')}
+        </div>
+      </div>
+      <div><div class="sticky-side panel">
+        <h3>Najbližšie voľné termíny</h3>
+        <div class="slotgrid">${f.slots.map(s=>`<button class="slot" onclick="openBooking('${f.id}','${s}')">${s}</button>`).join('')}</div>
+        <button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="openBooking('${f.id}')">Rezervovať termín</button>
+        <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="openChatDemo('${f.id}')">Poslať dopyt</button>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px">Rezervácia je nezáväzná, firma ju potvrdí do 24 hodín. Žiadne poplatky pre zákazníka.</p>
+      </div></div>
+    </div>
+  </div>`;
+}
+
+/* ===================== REZERVÁCIA ===================== */
+let selSlot = '';
+function openBooking(fid, pre){
+  const f = FIRMS.find(x=>x.id===fid); selSlot = pre || f.slots[0];
+  openModal(`
+    <h3>Rezervácia termínu</h3>
+    <div class="sub">${esc(f.nm)} · ${esc(f.city)}</div>
+    <div class="field"><label>Vyber termín</label>
+      <div class="slotgrid">${f.slots.map(s=>`<button class="slot ${s===selSlot?'sel':''}" onclick="selSlot='${s}';this.parentNode.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));this.classList.add('sel')">${s}</button>`).join('')}</div>
+    </div>
+    <div class="field"><label>Čas</label><select id="bk-time"><option>8:00</option><option>9:00</option><option>10:00</option><option>13:00</option><option>15:00</option></select></div>
+    <div class="field"><label>Meno a priezvisko</label><input id="bk-name" placeholder="Ján Vážny"></div>
+    <div class="field"><label>Telefón</label><input id="bk-tel" placeholder="09xx xxx xxx"></div>
+    <div class="field"><label>Čo potrebuješ? (krátky popis)</label><textarea id="bk-note" placeholder="Napr. vymaľovať 2 izby, spolu 40 m²..."></textarea></div>
+    <button class="btn btn-primary" style="width:100%" onclick="confirmBooking('${f.id}')">Odoslať rezerváciu</button>
+    <p style="font-size:11.5px;color:var(--muted);margin-top:10px;text-align:center">Demo prototyp — rezervácia sa uloží len lokálne v tejto ukážke.</p>
+  `);
+}
+function confirmBooking(fid){
+  const name=$('#bk-name').value.trim()||'Demo zákazník';
+  const tel=$('#bk-tel').value.trim()||'09xx xxx xxx';
+  const note=$('#bk-note').value.trim()||'(bez popisu)';
+  const time=$('#bk-time').value;
+  BOOKINGS.unshift({firm:fid, who:name, tel:tel, when:selSlot+' · '+time, note:note, st:'new'});
+  closeModal();
+  toast('✅ Rezervácia odoslaná. Firma ju potvrdí do 24 hodín.');
+}
+function openChatDemo(fid){
+  const f=FIRMS.find(x=>x.id===fid);
+  openModal(`
+    <h3>Správa pre ${esc(f.nm)}</h3>
+    <div class="sub">Priama komunikácia — história zostáva pri zákazke.</div>
+    <div class="field"><textarea id="chat-txt" placeholder="Dobrý deň, mám záujem o..."></textarea></div>
+    <button class="btn btn-primary" style="width:100%" onclick="(function(){const v=document.querySelector('#chat-txt').value.trim(); if(v){MSGS.push({in:true,txt:v,t:'teraz'});} closeModal(); toast('✅ Správa odoslaná (demo).');})()">Odoslať</button>
+  `);
+}
+
+/* ===================== CENNÍK ===================== */
+function viewPricing(){
+  app.innerHTML = `<div class="wrap">
+    <div class="crumb"><a href="#/">Domov</a> / Pre firmy</div>
+    <h2 style="font-size:30px;font-weight:800;letter-spacing:-.8px">Viac zákaziek. Žiadne provízie.</h2>
+    <p style="color:var(--muted);margin:8px 0 30px;max-width:620px">Overený profil, mini-web a rezervačný kalendár v jednom. Zákazník ťa nájde a rovno si dohodne termín — ty len potvrdíš. Platíš fixne mesačne, z tvojich zákaziek si neberieme ani cent.</p>
+    <div class="tiers">
+      <div class="tier"><div><b style="font-size:17px">Štart</b><div style="font-size:13px;color:var(--muted)">Na vyskúšanie</div></div>
+        <div class="pr">0 € <span>/ mesiac</span></div>
+        <ul><li>Overený profil firmy (IČO)</li><li>Kontaktné údaje a popis</li><li>3 fotky realizácií</li><li>Max. 3 dopyty mesačne</li></ul>
+        <button class="btn btn-ghost" onclick="toast('Demo — registrácia bude v plnej verzii.')">Začať zadarmo</button>
+      </div>
+      <div class="tier hot"><div><b style="font-size:17px">Profi</b><div style="font-size:13px;color:var(--muted)">Pre aktívne firmy</div></div>
+        <div class="pr">24 € <span>/ mesiac</span></div>
+        <ul><li>Všetko zo Štart</li><li>Neobmedzené dopyty a rezervácie</li><li>Mini-web (tvojafirma.firmhub.sk)</li><li>Rezervačný kalendár + pripomienky</li><li>Galéria realizácií a recenzie</li><li>Štatistiky návštevnosti</li></ul>
+        <button class="btn btn-primary" onclick="toast('Demo — prvý mesiac zadarmo v plnej verzii.')">Vyskúšať mesiac zadarmo</button>
+      </div>
+      <div class="tier"><div><b style="font-size:17px">Biznis</b><div style="font-size:13px;color:var(--muted)">Pre tímy a viac prevádzok</div></div>
+        <div class="pr">59 € <span>/ mesiac</span></div>
+        <ul><li>Všetko z Profi</li><li>Viac prevádzok a používateľov</li><li>Zvýraznenie v kategórii</li><li>SMS pripomienky zákazníkom</li><li>Prednostná podpora</li></ul>
+        <button class="btn btn-ghost" onclick="toast('Demo — kontakt na obchod bude v plnej verzii.')">Kontaktovať nás</button>
+      </div>
+    </div>
+    <div class="guarantee">
+      <span>🔒 Bez viazanosti — zrušíš kedykoľvek</span> ·
+      <span>💳 Prvý mesiac Profi zadarmo, bez karty</span> ·
+      <span>📞 Pomôžeme ti s nastavením profilu po telefóne</span>
+    </div>
+    <div class="demo-note">💡 Zákazníci platformu používajú úplne zadarmo. Platí len firma, ktorej platforma prináša zákazky.</div>
+  </div>`;
+}
+
+/* ===================== ADMIN ===================== */
+function viewAdmin(){
+  const f = FIRMS.find(x=>x.id===ADMIN_FIRM);
+  const myBk = BOOKINGS.filter(b=>b.firm===ADMIN_FIRM);
+  const tabs = [['prehlad','📊 Prehľad'],['profil','🏠 Profil a mini-web'],['rezervacie',`📅 Rezervácie (${myBk.filter(b=>b.st==='new').length})`],['spravy','💬 Správy']];
+  let body='';
+  if(adminTab==='prehlad'){
+    body = `<div class="stat-row">
+      <div class="stat"><div class="v">1 284</div><div class="l">Zobrazenia profilu (30 dní)</div></div>
+      <div class="stat"><div class="v">${myBk.length}</div><div class="l">Rezervácie</div></div>
+      <div class="stat"><div class="v">${f.rating}</div><div class="l">Hodnotenie (${f.rc} recenzií)</div></div>
+      <div class="stat"><div class="v">92 %</div><div class="l">Miera odpovedí</div></div>
+    </div>
+    <div class="panel"><h3>Čo ti FirmHub priniesol tento mesiac</h3>
+    <p style="font-size:14px;color:var(--ink2)">12 nových dopytov · 7 potvrdených termínov · odhadovaná hodnota zákaziek <b>3 850 €</b>. Tvoj Profi balík (24 €) sa zaplatil 160-násobne.</p></div>`;
+  }
+  if(adminTab==='profil'){
+    body = `<div class="panel">
+      <h3>Verejný profil</h3>
+      <div class="field"><label>Názov firmy</label><input id="ed-nm" value="${esc(f.nm)}"></div>
+      <div class="field"><label>Popis (zobrazuje sa v profile aj na mini-webe)</label><textarea id="ed-desc">${esc(f.desc)}</textarea></div>
+      <div class="field"><label>Mesto</label><input id="ed-city" value="${esc(f.city)}"></div>
+      <button class="btn btn-primary" onclick="saveProfile()">Uložiť a publikovať</button>
+      <span style="font-size:12.5px;color:var(--muted);margin-left:10px">Zmeny sa hneď prejavia vo verejnom profile (vyskúšaj!).</span>
+    </div>`;
+  }
+  if(adminTab==='rezervacie'){
+    body = myBk.length ? myBk.map((b,i)=>`<div class="bk">
+      <div><b>${esc(b.who)}</b> · <span style="color:var(--muted);font-size:13px">${esc(b.tel)}</span>
+      <div style="font-size:13.5px;color:var(--ink2);margin-top:3px">📅 ${esc(b.when)} — ${esc(b.note)}</div></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="st ${b.st==='new'?'st-new':'st-ok'}">${b.st==='new'?'Nová':'Potvrdená'}</span>
+        ${b.st==='new'?`<button class="btn btn-primary btn-sm" onclick="confirmBk(${i})">Potvrdiť</button>`:''}
+      </div>
+    </div>`).join('') : '<div class="empty">Zatiaľ žiadne rezervácie.</div>';
+  }
+  if(adminTab==='spravy'){
+    body = `<div class="panel"><h3>Eva Horváthová — maľovanie obývačky</h3>
+      <div class="msgs">${MSGS.map(m=>`<div class="msg ${m.in?'in':'out'}">${esc(m.txt)}<div class="t">${esc(m.t)}</div></div>`).join('')}</div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <input id="adm-msg" placeholder="Napíš odpoveď..." style="flex:1;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font-family:inherit;font-size:14px">
+        <button class="btn btn-primary" onclick="sendAdminMsg()">Odoslať</button>
+      </div></div>`;
+  }
+  app.innerHTML = `<div class="wrap">
+    <div class="demo-note">🔧 <b>Demo firemnej administrácie.</b> Si prihlásený ako <b>${esc(f.nm)}</b>. V plnej verzii má každá firma vlastný zabezpečený účet.</div>
+    <div class="admin-layout">
+      <div class="admin-nav">${tabs.map(t=>`<button class="${adminTab===t[0]?'on':''}" onclick="adminTab='${t[0]}';viewAdmin()">${t[1]}</button>`).join('')}</div>
+      <div>${body}</div>
+    </div>
+  </div>`;
+}
+function saveProfile(){
+  const f=FIRMS.find(x=>x.id===ADMIN_FIRM);
+  f.nm=$('#ed-nm').value.trim()||f.nm; f.desc=$('#ed-desc').value.trim()||f.desc; f.city=$('#ed-city').value.trim()||f.city;
+  toast('✅ Profil publikovaný. Pozri sa do katalógu.');
+}
+function confirmBk(i){
+  BOOKINGS.filter(b=>b.firm===ADMIN_FIRM)[i].st='ok';
+  toast('✅ Rezervácia potvrdená, zákazník dostal notifikáciu (demo).');
+  viewAdmin();
+}
+function sendAdminMsg(){
+  const v=$('#adm-msg').value.trim(); if(!v) return;
+  MSGS.push({in:false,txt:v,t:'teraz'}); viewAdmin();
+}
+
+/* ===================== ROUTER ===================== */
+function route(){
+  const h = location.hash || '#/';
+  const [path, qs] = h.slice(2).split('?');
+  const params = new URLSearchParams(qs||'');
+  window.scrollTo(0,0);
+  if(path==='' ) return viewHome();
+  if(path==='katalog') return viewCatalog(params);
+  if(path.startsWith('firma/')) return viewFirm(path.split('/')[1]);
+  if(path==='cennik') return viewPricing();
+  if(path==='admin') return viewAdmin();
+  viewHome();
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
